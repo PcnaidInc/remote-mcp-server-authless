@@ -3,6 +3,8 @@
  * https://developers.cloudflare.com/workers/wrangler/configuration/
  */
 {
+	"workers_dev": true,
+	"preview_urls": false,
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"name": "remote-mcp-server-authless",
 	"main": "src/index.ts",

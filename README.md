@@ -48,3 +48,9 @@ Update with this configuration:
 ```
 
 Restart Claude and you should see the tools become available. 
+
+## Worker subdomain flags (d434 containment)
+
+Wrangler turns `*.workers.dev` and per-version preview URLs back on at every deploy when `workers_dev` / `preview_urls` are missing or true. These configs set both explicitly to match the Cloudflare subdomain sweep (`workers_dev` = recorded state, `preview_urls = false`): `wrangler.jsonc` [top] -> workers_dev=true. Do not remove the keys; probe through routes or custom domains, not `*.workers.dev`.
+
+**d434 update (2026-12-22):** `workers_dev` is now `false`. The live Worker has it off, so `true` would turn the address on again at the next deploy. This replaces any earlier line here that keeps it on.
